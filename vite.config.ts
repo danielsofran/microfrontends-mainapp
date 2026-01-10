@@ -17,7 +17,6 @@ export default defineConfig({
       exposes: {
         "./App": "./src/App",
       },
-      shared: ["react", "typescript"],
     }),
     {
       name: 'vite-plugin-notify-host-on-rebuild',
