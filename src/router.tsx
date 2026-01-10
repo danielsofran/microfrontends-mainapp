@@ -5,7 +5,9 @@ import {Login} from "./pages/auth/Login";
 import {SignUp} from "./pages/auth/SignUp";
 // import {Profile} from "./pages/auth/Profile";
 import {isTokenExpired} from "./service/auth";
-import {ProductsUserPage} from "./pages/ProductsUser.tsx"
+import {BuyProducts} from "./pages/BuyProducts.tsx"
+import {ProductsPage} from "./pages/ProductsPage.tsx"
+import {UsersPage} from "./pages/UsersPage.tsx"
 
 // import { CapitolDetail } from "./pages/Capitol/CapitolDetail"
 // import { CapitolViewAll } from "./pages/Capitol/CapitolViewAll"
@@ -30,7 +32,9 @@ export const router = createBrowserRouter(createRoutesFromElements([
 
     <Route path="/home" element={<Home />} />
 
-    <Route path="user/products" element={<ProductsUserPage />} />
+    <Route path="user/products" element={<BuyProducts />} />
+    <Route path="admin/products" element={<ProductsPage />} />
+    <Route path="admin/users" element={<UsersPage />} />
     {/*<Route path="/profile" element={<Profile />} />*/}
     
     {/*<Route path="/capitol">*/}

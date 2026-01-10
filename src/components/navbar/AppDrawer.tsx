@@ -20,8 +20,8 @@ export const AppDrawer = (props: AppDrawerProps) => {
     if (role.toUpperCase() === 'ADMIN') {
       setPages([
         {title: 'Home', path: '/home'},
-        {title: 'User Management', path: '/user-management'},
-        {title: 'Product Management', path: '/product-management'},
+        {title: 'User Management', path: '/admin/users'},
+        {title: 'Product Management', path: '/admin/products'},
       ])
     }
     else {

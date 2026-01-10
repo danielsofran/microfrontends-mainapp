@@ -6,7 +6,7 @@ import {ProductCard} from "../components/ProductCard"
 import type {Cart, CartElement} from "../models/cart"
 
 
-export const ProductsUserPage = () => {
+export const BuyProducts = () => {
   const [items, setItems] = useState<Product[]>([])
   const [selectedItems, setSelectedItems] = useState<CartElement[]>([])
   const [isCart, setIsCart] = useState<boolean>(false)

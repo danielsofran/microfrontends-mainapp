@@ -1,6 +1,6 @@
 import {BASE_URL} from "./api.ts";
 
-export type ID = string
+export type ID = number
 
 export abstract class BaseCRUDService<T> {
   protected baseUrl: string
