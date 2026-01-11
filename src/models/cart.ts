@@ -1,7 +1,7 @@
 import type {Product} from "./product.ts"
 
 export interface CartElement {
-  product: Partial<Product> | {name: string}
+  product: Partial<Product>
   quantity: number
 }
 
