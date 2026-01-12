@@ -1,10 +1,12 @@
 import {useEffect, useState} from "react"
 import type {Product} from "../models/product.ts"
 import {productService} from "../service/entities/product.ts"
-import {Alert, Box, Button, CircularProgress, Container, Modal, Paper, Stack, Typography} from "@mui/material"
-import { ProductList } from "../components/ProductList.tsx"
+import {Alert, Box, Button, CircularProgress, Container, Modal, Paper, Typography} from "@mui/material"
+// @ts-ignore
+import { ProductList } from "products-app/ProductList"
 import {Add} from "@mui/icons-material"
-import {ProductForm} from "../components/ProductForm.tsx"
+// @ts-ignore
+import {ProductForm} from "products-app/ProductForm"
 
 export const ProductsPage = () => {
   const [items, setItems] = useState<Product[]>([])

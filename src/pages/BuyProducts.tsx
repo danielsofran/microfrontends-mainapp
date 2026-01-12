@@ -2,7 +2,8 @@ import { Stack, Box, Button, Alert, Snackbar, Typography } from "@mui/material"
 import type { Product } from "../models/product"
 import { useState, useEffect, useRef } from "react"
 import { productService } from "../service/entities/product"
-import { ProductCard } from "../components/ProductCard"
+// @ts-ignore
+import { ProductCard } from "products-app/ProductCard"
 import type { Cart, CartElement } from "../models/cart"
 import io, { Socket } from 'socket.io-client'
 

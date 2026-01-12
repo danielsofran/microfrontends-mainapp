@@ -12,8 +12,8 @@ import {
   Stack,
   Tooltip
 } from "@mui/material"
-import { ShoppingCart, Add, Remove, Delete } from "@mui/icons-material"
-import type { Product } from "../models/product.ts"
+import { ShoppingCart, Add, Remove } from "@mui/icons-material"
+import type { Product } from "../models/product"
 
 interface ProductCardProps {
   product: Product

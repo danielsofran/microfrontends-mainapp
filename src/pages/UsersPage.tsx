@@ -11,9 +11,12 @@ import {
   Paper,
   Typography
 } from "@mui/material"
-import { UserList } from "../components/UserList.tsx"
+
 import { Add } from "@mui/icons-material"
-import { UserForm } from "../components/UserForm.tsx"
+// @ts-ignore
+import { UserForm } from "users-app/UserForm"
+// @ts-ignore
+import { UserList } from "users-app/UserList"
 
 export const UsersPage = () => {
   const [users, setUsers] = useState<User[]>([])

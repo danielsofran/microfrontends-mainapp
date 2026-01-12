@@ -14,9 +14,15 @@ export default defineConfig({
     federation({
       name: "main-app",
       filename: "remoteEntry.js",
+      remotes: {
+        "users-app": "http://localhost:3002/assets/remoteEntry.js",
+        "products-app": "http://localhost:3003/assets/remoteEntry.js",
+      },
       exposes: {
         "./App": "./src/App",
       },
+      shared: ["react", "react-dom", "@mui/icons-material",
+        "@emotion/react", "@emotion/styled", "@mui/material", "@mui/styled-engine-sc", "styled-components"],
     }),
     {
       name: 'vite-plugin-notify-host-on-rebuild',
