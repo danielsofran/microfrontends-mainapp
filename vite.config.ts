@@ -24,21 +24,21 @@ export default defineConfig({
       shared: ["react", "react-dom", "@mui/icons-material",
         "@emotion/react", "@emotion/styled", "@mui/material", "@mui/styled-engine-sc", "styled-components"],
     }),
-    {
-      name: 'vite-plugin-notify-host-on-rebuild',
-      apply(config, { command }) {
-        return Boolean(command === 'build' && config.build?.watch);
-      },
-      async buildEnd(error) {
-        if (!error) {
-          try {
-            await fetch('http://localhost:3000/__fullReload');
-          } catch (e) {
-            console.log(e);
-          }
-        }
-      },
-    },
+    // {
+    //   name: 'vite-plugin-notify-host-on-rebuild',
+    //   apply(config, { command }) {
+    //     return Boolean(command === 'build' && config.build?.watch);
+    //   },
+    //   async buildEnd(error) {
+    //     if (!error) {
+    //       try {
+    //         await fetch('http://localhost:3000/__fullReload');
+    //       } catch (e) {
+    //         console.log(e);
+    //       }
+    //     }
+    //   },
+    // },
   ],
   build: {
     modulePreload: false,

@@ -1,6 +1,4 @@
-import {Box, Container, Grid, Stack, Typography, Link as MUILink} from "@mui/material"
-import {green} from "@mui/material/colors"
-import {ReactNode} from "react"
+import {Box, Container, Stack, Typography} from "@mui/material"
 
 export const Home = () => {
   return (
@@ -26,7 +24,7 @@ export const Home = () => {
                 fontSize: 'clamp(3.5rem, 10vw, 4rem)',
               }}
             >
-              Welcome to your automatically generated&nbsp;
+              Welcome to your beloved&nbsp;
               <Typography
                 component="span"
                 variant="h1"
@@ -36,7 +34,7 @@ export const Home = () => {
                     theme.palette.mode === 'light' ? 'primary.main' : 'primary.light',
                 }}
               >
-                Full Stack Application!
+                Store Shop!
               </Typography>
             </Typography>
             <Typography
@@ -44,22 +42,10 @@ export const Home = () => {
               color="text.secondary"
               sx={{ alignSelf: 'center', width: { sm: '100%', md: '80%' } }}
             >
-              Explore our codebase and start building your own functionalities.
-              Don't forget to checkout documentation from the README files.
+              Explore our products and purchase whatever you like, in any quantity you desire.
             </Typography>
           </Stack>
         </Container>
-      </Box>
-      <Box id="subtitle" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 4, gap: 1 }}>
-        <Typography component="h2" variant="h4" color="text.primary" align="center">
-          We've done all the CRUD operations and authentication for you!
-        </Typography>
-        <Typography component="h2" variant="h5" color="text.secondary" align="center">
-          You can start building your own functionalities right away, without worrying about the setup.
-        </Typography>
-        <Typography component="p" variant="subtitle1" color="text.secondary" align="center">
-          The backend is built with Django and Django Rest Framework, while the frontend is built with React and TypeScript, as you ordered.
-        </Typography>
       </Box>
     </>
   )

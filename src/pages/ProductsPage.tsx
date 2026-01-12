@@ -150,7 +150,7 @@ export const ProductsPage = () => {
             products={items}
             onViewDetails={handleViewDetails}
             onEdit={handleEdit}
-            onDelete={(product) => handleDelete(product)}
+            onDelete={(product: Product) => handleDelete(product)}
             onAddNew={handleAddNew}
           />
         )}

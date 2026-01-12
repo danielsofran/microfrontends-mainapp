@@ -43,10 +43,10 @@ export const AppNavbar = (props: AppNavbarProps) => {
     setAnchorElProfile(null)
   }
 
-  const handleProfileCLick = () => {
-    navigate('/profile')
-    setAnchorElProfile(null)
-  }
+  // const handleProfileCLick = () => {
+  //   navigate('/profile')
+  //   setAnchorElProfile(null)
+  // }
 
   const pageClick = (url: string) => {
     navigate(url)

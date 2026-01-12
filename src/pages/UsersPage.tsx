@@ -165,7 +165,7 @@ export const UsersPage = () => {
             users={users}
             onViewDetails={handleViewDetails}
             onEdit={handleEdit}
-            onDelete={(user) => handleDelete(user)}
+            onDelete={(user: User) => handleDelete(user)}
             onAddNew={handleAddNew}
           />
         )}
