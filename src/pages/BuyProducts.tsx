@@ -7,6 +7,11 @@ import { ProductCard } from "products-app/ProductCard"
 import type { Cart, CartElement } from "../models/cart"
 import io, { Socket } from 'socket.io-client'
 
+interface WebSocketConfig {
+  url: string;
+  priority: number;
+}
+
 export const BuyProducts = () => {
   const [items, setItems] = useState<Product[]>([])
   const [selectedItems, setSelectedItems] = useState<CartElement[]>([])
@@ -44,57 +49,134 @@ export const BuyProducts = () => {
     }
   }
 
-  const connectWebSocket = () => {
-    try {
-      // Connect to the WebSocket server
-      const socket = io(`ws://localhost:7000/products/events`, {
-        transports: ['websocket', 'polling'],
-        reconnection: true,
-        reconnectionAttempts: 5,
-        reconnectionDelay: 1000
-      })
+  const connectWebSocket = async () => {
+    const servers: WebSocketConfig[] = [
+      { url: 'ws://localhost:7001', priority: 1 }, // Primary
+      { url: 'ws://localhost:7002', priority: 2 }, // Failover
+    ];
 
-      socketRef.current = socket
+    let connected = false;
+    let currentSocket: Socket | null = null;
 
-      socket.on('connect', () => {
-        setWsConnected(true)
-        showNotification('Connected to real-time updates', 'success')
-      })
+    // Try each server in priority order
+    for (const server of servers.sort((a, b) => a.priority - b.priority)) {
+      try {
+        const socket = await connectToServer(server.url);
 
-      socket.on('disconnect', () => {
-        setWsConnected(false)
-        showNotification('Disconnected from real-time updates', 'warning')
-      })
-
-      socket.on('connected', () => {
-        console.log('WebSocket connection established')
-      })
-
-      // Handle product created event
-      socket.on('created', (data: Product) => {
-        handleProductCreated(data)
-      })
-
-      // Handle product updated event
-      socket.on('updated', (data: Product) => {
-        handleProductUpdated(data)
-      })
-
-      // Handle product deleted event
-      socket.on('deleted', (data: Product) => {
-        handleProductDeleted(data)
-      })
-
-      socket.on('error', (error: any) => {
-        console.error('WebSocket error:', error)
-        showNotification('WebSocket connection error', 'error')
-      })
-
-    } catch (error) {
-      console.error('Failed to connect to WebSocket:', error)
-      showNotification('Failed to connect to real-time updates', 'error')
+        if (socket) {
+          connected = true;
+          currentSocket = socket;
+          socketRef.current = socket;
+          break; // Success, stop trying other servers
+        }
+      } catch (error) {
+        console.warn(`Failed to connect to ${server.url}:`, error);
+        // Continue to next server
+      }
     }
-  }
+
+    if (!connected) {
+      console.error('Failed to connect to any WebSocket server');
+      showNotification('Failed to connect to real-time updates', 'error');
+      setWsConnected(false);
+    }
+    else {
+      socketRef.current = currentSocket;
+      setWsConnected(true);
+    }
+  };
+
+  const connectToServer = (serverUrl: string): Promise<Socket | null> => {
+    return new Promise((resolve, reject) => {
+      const socket = io(`${serverUrl}/products/events`, {
+        transports: ['websocket', 'polling'],
+        reconnection: false, // We'll handle reconnection manually for failover
+        timeout: 5000, // 5 second timeout
+      });
+
+      // Set up connection timeout
+      const connectionTimeout = setTimeout(() => {
+        socket.disconnect();
+        socket.removeAllListeners();
+        reject(new Error(`Connection timeout to ${serverUrl}`));
+      }, 5000);
+
+      // Success handler
+      const onConnect = () => {
+        clearTimeout(connectionTimeout);
+        console.log(`Connected to WebSocket server: ${serverUrl}`);
+        setupSocketListeners(socket);
+        resolve(socket);
+      };
+
+      // Error handler
+      const onError = (error: any) => {
+        clearTimeout(connectionTimeout);
+        socket.disconnect();
+        socket.removeAllListeners();
+        reject(error);
+      };
+
+      // Event listeners for initial connection
+      socket.once('connect', onConnect);
+      socket.once('connect_error', onError);
+      socket.once('error', onError);
+
+      // Also listen for immediate disconnection
+      socket.once('disconnect', (reason) => {
+        if (reason !== 'io client disconnect') {
+          clearTimeout(connectionTimeout);
+          socket.disconnect();
+          socket.removeAllListeners();
+          reject(new Error(`Disconnected from ${serverUrl}: ${reason}`));
+        }
+      });
+    });
+  };
+
+  const setupSocketListeners = (socket: Socket) => {
+    socket.on('connect', () => {
+      setWsConnected(true);
+      showNotification('Connected to real-time updates', 'success');
+    });
+
+    socket.on('disconnect', () => {
+      setWsConnected(false);
+      showNotification('Disconnected from real-time updates', 'warning');
+
+      // Attempt reconnection with failover after disconnect
+      setTimeout(() => {
+        if (!socketRef.current?.connected) {
+          console.log('Attempting reconnection with failover...');
+          connectWebSocket();
+        }
+      }, 2000);
+    });
+
+    socket.on('connected', () => {
+      console.log('WebSocket connection established');
+    });
+
+    // Handle product created event
+    socket.on('created', (data: Product) => {
+      handleProductCreated(data);
+    });
+
+    // Handle product updated event
+    socket.on('updated', (data: Product) => {
+      handleProductUpdated(data);
+    });
+
+    // Handle product deleted event
+    socket.on('deleted', (data: Product) => {
+      handleProductDeleted(data);
+    });
+
+    socket.on('error', (error: any) => {
+      console.error('WebSocket error:', error);
+      showNotification('WebSocket connection error', 'error');
+    });
+  };
 
   const disconnectWebSocket = () => {
     if (socketRef.current) {

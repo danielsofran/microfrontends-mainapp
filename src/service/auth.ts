@@ -11,8 +11,29 @@ export interface UserCredentialsResponse extends TokenPairResponse {
 }
 
 function decodeToken(token: string) {
-  const [, payloadBase64] = token.split('.')
-  return JSON.parse(atob(payloadBase64))
+  // debugger
+  // Validate token format
+  const parts = token.split('.');
+  if (parts.length !== 3) {
+    throw new Error('Invalid token format');
+  }
+
+  // Decode base64url to base64
+  const payloadBase64Url = parts[1];
+  const base64 = payloadBase64Url
+  .replace(/-/g, '+')
+  .replace(/_/g, '/');
+
+  // Add padding if needed
+  const padding = base64.length % 4;
+  const paddedBase64 = padding === 0
+    ? base64
+    : base64 + '='.repeat(4 - padding);
+
+  // Decode and parse
+  const decoded = atob(paddedBase64);
+  const rez = JSON.parse(decoded);
+  return rez
 }
 
 const handleResponse = async (response: Response) => {

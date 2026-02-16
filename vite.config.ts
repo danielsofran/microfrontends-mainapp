@@ -6,7 +6,17 @@ export default defineConfig({
   server: {
     port: 3001,
     proxy: {
-      "/api": "http://localhost:7000"
+      "/api": "http://localhost:7000",
+      // "/api/products/events": {
+      //   target: "ws://localhost:7001", //TODO: need 7001 or 7002 when running on docker
+      //   ws: true,
+      //   rewrite: path => path.replace(/^\/api/, ''),
+      //   secure: false,
+      // },
+      // "/socket.io": {
+      //   target: "ws://localhost:7001",
+      //   ws: true,
+      // }
     }
   },
   plugins: [
